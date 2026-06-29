@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwind Outfitters — Meta Ads Performance Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+  :root {
+    --ink:#0f1320; --panel:#161b2e; --line:#e6e8ef; --muted:#7c8398;
+    --accent:#4f7cff; --good:#1faa6c; --weak:#e0663b; --bg:#f6f7fb;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Inter',system-ui,sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:980px; margin:0 auto; padding:0 0 60px; }
+
+  header { background:var(--ink); color:#fff; padding:34px 40px 30px; }
+  .eyebrow { font-family:'Space Grotesk'; font-size:12px; letter-spacing:.18em;
+    text-transform:uppercase; color:#8fa3d8; font-weight:600; }
+  header h1 { font-family:'Space Grotesk'; font-weight:700; font-size:30px;
+    margin-top:6px; letter-spacing:-.01em; }
+  header .range { color:#aeb6cc; font-size:14px; margin-top:4px; }
+
+  .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:#222842; }
+  .kpi { background:var(--panel); padding:20px 22px; }
+  .kpi-label { font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    color:#8a93ad; font-weight:600; }
+  .kpi-value { font-family:'Space Grotesk'; font-size:30px; font-weight:700;
+    color:#fff; margin-top:6px; line-height:1; }
+  .kpi-sub { font-size:12.5px; color:#9aa3bd; margin-top:7px; }
+
+  .body { padding:32px 40px; }
+  .section-title { font-family:'Space Grotesk'; font-size:13px; font-weight:600;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--muted);
+    margin:6px 0 14px; }
+
+  .chart-card { background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:22px 24px 16px; margin-bottom:26px; }
+  .chart-head { display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:8px; }
+  .chart-head h3 { font-family:'Space Grotesk'; font-size:16px; font-weight:600; }
+  .legend { font-size:12px; color:var(--muted); }
+  .legend b { color:var(--accent); } .legend i { color:var(--good); font-style:normal; }
+  svg { width:100%; height:auto; display:block; }
+  .axis { font-size:10px; fill:var(--muted); font-family:'Inter'; }
+
+  .callouts { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:26px; }
+  .callout { border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:#fff;
+    border-left-width:4px; }
+  .callout.up { border-left-color:var(--good); }
+  .callout.down { border-left-color:var(--weak); }
+  .co-tag { font-size:11px; letter-spacing:.1em; text-transform:uppercase; font-weight:600; color:var(--muted); }
+  .co-name { font-family:'Space Grotesk'; font-size:17px; font-weight:600; margin:4px 0 2px; }
+  .co-metric { font-size:13px; color:#4a5168; }
+
+  table { width:100%; border-collapse:collapse; background:#fff;
+    border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  thead th { font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--muted); font-weight:600; text-align:right; padding:13px 14px;
+    background:#fbfbfd; border-bottom:1px solid var(--line); }
+  thead th:first-child { text-align:left; }
+  tbody td { padding:13px 14px; font-size:13.5px; border-bottom:1px solid #f0f1f6; text-align:right; }
+  tbody tr:last-child td { border-bottom:none; }
+  .c-name { text-align:left; font-weight:500; position:relative; }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%;
+    background:var(--accent); margin-right:9px; }
+  .obj { display:block; font-size:11px; color:var(--muted); margin-left:17px; margin-top:1px; }
+  .num { font-variant-numeric:tabular-nums; }
+  .bar-wrap { display:inline-block; width:46px; height:5px; background:#eef0f6;
+    border-radius:3px; margin-right:8px; vertical-align:middle; overflow:hidden; }
+  .bar { height:100%; background:var(--accent); border-radius:3px; }
+  .roas { font-weight:600; }
+  .roas.good { color:var(--good); } .roas.weak { color:var(--weak); }
+
+  footer { padding:22px 40px; color:var(--muted); font-size:12px;
+    display:flex; justify-content:space-between; border-top:1px solid var(--line); margin-top:8px; }
+  @media print { body { background:#fff; } .chart-card,table,.callout { break-inside:avoid; } }
+  @media (max-width:680px) { .kpis{grid-template-columns:repeat(2,1fr);} .callouts{grid-template-columns:1fr;}
+    header,.body,footer{padding-left:20px;padding-right:20px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Meta Ads · Performance Report</div>
+    <h1>Northwind Outfitters</h1>
+    <div class="range">Reporting period 2026-05-28 to 2026-06-26 · 6 campaigns</div>
+  </header>
+
+  <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-label">Amount spent</div>
+          <div class="kpi-value">$47,986</div>
+          <div class="kpi-sub">2026-05-28 – 2026-06-26</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">ROAS</div>
+          <div class="kpi-value">13.27×</div>
+          <div class="kpi-sub">$636,617 value returned</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Conversions</div>
+          <div class="kpi-value">8,275</div>
+          <div class="kpi-sub">$5.80 cost per result</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Reach</div>
+          <div class="kpi-value">4.05M</div>
+          <div class="kpi-sub">1.5× avg frequency</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Link CTR</div>
+          <div class="kpi-value">2.09%</div>
+          <div class="kpi-sub">$0.38 cost per click</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Impressions</div>
+          <div class="kpi-value">5.98M</div>
+          <div class="kpi-sub">$8.02 CPM</div>
+        </div></div>
+
+  <div class="body">
+    <div class="section-title">Daily trend</div>
+    <div class="chart-card">
+      <div class="chart-head">
+        <h3>Spend &amp; ROAS over time</h3>
+        <div class="legend"><b>● Spend</b> &nbsp; <i>● ROAS</i></div>
+      </div>
+      <svg viewBox="0 0 760 150" preserveAspectRatio="none">
+        <polyline fill="none" stroke="#4f7cff" stroke-width="2.5" points="6.0,45.0 31.8,62.9 57.6,73.4 83.4,79.4 109.2,76.9 135.0,83.6 160.8,37.0 186.6,101.8 212.3,100.9 238.1,95.9 263.9,65.9 289.7,6.0 315.5,19.7 341.3,49.1 367.1,81.2 392.9,91.7 418.7,24.4 444.5,85.6 470.3,46.2 496.1,50.9 521.9,109.3 547.7,61.3 573.4,112.5 599.2,114.0 625.0,68.1 650.8,95.3 676.6,23.8 702.4,70.8 728.2,36.0 754.0,86.8"/>
+        <polyline fill="none" stroke="#1faa6c" stroke-width="2.5" stroke-dasharray="0"
+          points="6.0,83.6 31.8,81.7 57.6,47.3 83.4,99.8 109.2,74.3 135.0,88.6 160.8,72.3 186.6,35.8 212.3,69.8 238.1,114.0 263.9,36.6 289.7,113.2 315.5,6.0 341.3,103.6 367.1,69.9 392.9,79.4 418.7,88.6 444.5,87.9 470.3,78.1 496.1,78.5 521.9,102.6 547.7,74.0 573.4,59.3 599.2,7.6 625.0,76.6 650.8,97.8 676.6,62.2 702.4,41.7 728.2,53.2 754.0,20.9"/>
+        <text class="axis" x="6" y="12">spend peak $2,404</text>
+        <text class="axis" x="6" y="146">2026-05-28</text>
+        <text class="axis" x="690" y="146">2026-06-26</text>
+      </svg>
+    </div>
+
+    <div class="section-title">Performance highlights</div>
+    <div class="callouts">
+        <div class="callout up">
+          <div class="co-tag">Top performer</div>
+          <div class="co-name">Summer Sale - Conversions</div>
+          <div class="co-metric">22.50× ROAS · $6,911 spent</div>
+        </div>
+        <div class="callout down">
+          <div class="co-tag">Needs attention</div>
+          <div class="co-name">Brand Awareness - Reach</div>
+          <div class="co-metric">1.34× ROAS · $8,654 spent</div>
+        </div></div>
+
+    <div class="section-title">Campaign breakdown</div>
+    <table>
+      <thead><tr>
+        <th>Campaign</th><th>Spend</th><th>CTR</th><th>CPC</th>
+        <th>Results</th><th>CPA</th><th>ROAS</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="c-name"><span class="dot"></span>Holiday Promo - Catalog Sales<span class="obj">Sales</span></td>
+          <td class="num"><div class="bar-wrap"><div class="bar" style="width:100%"></div></div>$9,257</td>
+          <td class="num">2.24%</td>
+          <td class="num">$0.37</td>
+          <td class="num">2,192</td>
+          <td class="num">$4.22</td>
+          <td class="num roas good">17.72×</td>
+        </tr>
+        <tr>
+          <td class="c-name"><span class="dot"></span>Brand Awareness - Reach<span class="obj">Awareness</span></td>
+          <td class="num"><div class="bar-wrap"><div class="bar" style="width:93%"></div></div>$8,654</td>
+          <td class="num">1.79%</td>
+          <td class="num">$0.43</td>
+          <td class="num">284</td>
+          <td class="num">$30.47</td>
+          <td class="num roas weak">1.34×</td>
+        </tr>
+        <tr>
+          <td class="c-name"><span class="dot"></span>Lookalike Prospecting<span class="obj">Conversions</span></td>
+          <td class="num"><div class="bar-wrap"><div class="bar" style="width:86%"></div></div>$7,962</td>
+          <td class="num">2.15%</td>
+          <td class="num">$0.40</td>
+          <td class="num">1,654</td>
+          <td class="num">$4.81</td>
+          <td class="num roas good">18.11×</td>
+        </tr>
+        <tr>
+          <td class="c-name"><span class="dot"></span>New Product Launch - Traffic<span class="obj">Traffic</span></td>
+          <td class="num"><div class="bar-wrap"><div class="bar" style="width:84%"></div></div>$7,743</td>
+          <td class="num">1.90%</td>
+          <td class="num">$0.41</td>
+          <td class="num">330</td>
+          <td class="num">$23.46</td>
+          <td class="num roas weak">1.71×</td>
+        </tr>
+        <tr>
+          <td class="c-name"><span class="dot"></span>Retargeting - Cart Abandoners<span class="obj">Conversions</span></td>
+          <td class="num"><div class="bar-wrap"><div class="bar" style="width:81%"></div></div>$7,460</td>
+          <td class="num">2.21%</td>
+          <td class="num">$0.38</td>
+          <td class="num">1,847</td>
+          <td class="num">$4.04</td>
+          <td class="num roas good">19.85×</td>
+        </tr>
+        <tr>
+          <td class="c-name"><span class="dot"></span>Summer Sale - Conversions<span class="obj">Conversions</span></td>
+          <td class="num"><div class="bar-wrap"><div class="bar" style="width:75%"></div></div>$6,911</td>
+          <td class="num">2.32%</td>
+          <td class="num">$0.31</td>
+          <td class="num">1,968</td>
+          <td class="num">$3.51</td>
+          <td class="num roas good">22.50×</td>
+        </tr></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <span>Prepared for Northwind Outfitters</span>
+    <span>Generated by GremlinHunter Reporting · Meta Ads</span>
+  </footer>
+</div>
+</body>
+</html>

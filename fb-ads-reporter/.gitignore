@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+output/
+*.pdf
+_preview*.png
+_check*
+.DS_Store
